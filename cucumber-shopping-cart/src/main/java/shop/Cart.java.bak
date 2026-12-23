@@ -1,0 +1,38 @@
+
+package shop;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Cart {
+
+    private final Map<String, Integer> items = new HashMap<>();
+
+    public int getQuantity(String product) {
+        return items.getOrDefault(product, 0);
+    }
+
+    public void addItem(String product, int quantity) {
+
+        if (quantity < 1) {
+            throw new IllegalArgumentException(
+                "Quantity must be at least 1"
+            );
+        }
+
+        int currentQuantity = getQuantity(product);
+        int newQuantity = currentQuantity + quantity;
+
+        if (newQuantity > 10) {
+            throw new IllegalArgumentException(
+                "Maximum 10 units allowed per item"
+            );
+        }
+
+        items.put(product, newQuantity);
+    }
+
+    public void removeItem(String product) {
+        items.remove(product);
+    }
+}
